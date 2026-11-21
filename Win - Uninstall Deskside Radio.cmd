@@ -119,7 +119,7 @@ echo   outside the two places it put things, and needs no administrator.
 echo.
 echo   What goes:
 echo      the app folder    "%APPROOT%"
-echo      its shortcuts     Desktop, Startup and the Start menu
+echo      its shortcuts     Desktop, Startup, and the Start menu
 echo.
 echo   What stays, unless you say otherwise at the end:
 echo      your stations, the schedule, the theme, the sound settings
@@ -312,7 +312,7 @@ set "HAVEPROF="
 for %%P in (%PROFILES%) do if exist "%PROFROOT%\%%P\" set "HAVEPROF=1"
 if not defined HAVEPROF goto :folder
 echo.
-echo   Your stations, schedule and settings are in
+echo   Your stations, schedule, and settings are in
 for %%P in (%PROFILES%) do if exist "%PROFROOT%\%%P\" echo      "%PROFROOT%\%%P"
 echo.
 echo   Keep them and they are picked up again if you ever reinstall. This

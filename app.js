@@ -8601,7 +8601,7 @@
            the other, and the difference is worth naming. */
         if (fixes.length) {
           showPane('schedule', true);
-          showFix(fixes.length === 1 ? fixes[0] : fixes.length + ' slots in the imported file were shortened, removed or given a station.', null);
+          showFix(fixes.length === 1 ? fixes[0] : fixes.length + ' slots in the imported file were shortened, removed, or given a station.', null);
         }
       } catch (e) { $('saveMsg').textContent = 'That file is not a Deskside Radio export.'; $('saveMsg').className = 'save-msg bad'; }
     };

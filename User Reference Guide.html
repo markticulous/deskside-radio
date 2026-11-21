@@ -617,7 +617,7 @@ html { scroll-behavior: smooth; }
         <li>Double-click <span class="path">Win-Install-or-Update-Deskside-Radio.cmd</span>.</li>
         <li>Press play.</li>
       </ol>
-      <p>That&rsquo;s all &mdash; it installs the radio, puts a shortcut on your Desktop and opens it.</p>
+      <p>That&rsquo;s all &mdash; it installs the radio, puts a shortcut on your Desktop, and opens it.</p>
       <p>If there is no shortcut on your Desktop yet it asks which browser to open in, listing only the ones on your PC: <strong>C</strong> for Chrome, <strong>E</strong> for Edge, <strong>F</strong> for Firefox, <strong>B</strong> for Brave. Pressing Enter takes the first one listed. With only one browser it does not ask. If shortcuts are already there it asks nothing and repoints the ones you have.</p>
       <p>It also tells you which version it is putting in, and which one that replaces.</p>
       <p>If you are reading this inside a folder you unzipped yourself, double-click <span class="path">Win&nbsp;-&nbsp;Create Desktop Shortcut (Chrome).cmd</span> instead and it works the same way from where it stands.</p>
@@ -649,7 +649,7 @@ html { scroll-behavior: smooth; }
         <dd>Controls whether the radio updates itself. Nothing is installed or removed either way: it writes, or deletes, one small file in the app folder that the launcher looks for before it checks for a newer version. Run it with <code>off</code> to stop the updating; run it with no argument to start it again.</dd>
 
         <dt><span class="path">Win - Uninstall Deskside Radio.cmd</span></dt>
-        <dd>Takes it off again: this folder, the folder it sits in once nothing is left in it, and every shortcut it put on the Desktop, in Startup and in the Start menu. Your stations and settings are kept unless you say otherwise &mdash; it asks about those separately, because that is the one part reinstalling cannot bring back.</dd>
+        <dd>Takes it off again: this folder, the folder it sits in once nothing is left in it, and every shortcut it put on the Desktop, in Startup, and in the Start menu. Your stations and settings are kept unless you say otherwise &mdash; it asks about those separately, because that is the one part reinstalling cannot bring back.</dd>
 
         <dt><span class="path">Linux - Create Desktop Shortcut.sh</span></dt>
         <dd>Both of those, for Linux. Add <code>--autostart</code> for sign-in.</dd>
@@ -663,10 +663,10 @@ html { scroll-behavior: smooth; }
       <p>There is no way to do this from the page. No web API makes a window non-resizable and no browser switch does either, which is the only reason a launcher script exists.</p>
       <p><strong>On macOS and Linux the window can still be resized, and a size you set by hand is not kept.</strong> The radio opens where you left it, at the size the theme wants.</p>
       <p>One position cannot be reproduced: hard into the top-left corner. Windows puts an invisible resize border outside a window's visible frame, so that corner is a negative coordinate, and a page is not allowed to place a window partly off the screen. It comes back inset by a few pixels.</p>
-      <p><strong>Three sizes.</strong> The button beside the pushpin steps the radio through Large, Medium and Small, and the window shrinks to match; <strong>Settings &rarr; Theme &rarr; Window size</strong> offers the same choice. Medium is 85% of the full radio and Small is 70%, the whole set drawn smaller rather than rearranged. Until you pick one, the radio picks for you: the largest size that fits your screen, so on a small laptop screen it opens at Medium or Small rather than running off the bottom. Once you have chosen, your choice stays. The floating mini radio stays the same size whichever you pick.</p>
+      <p><strong>Three sizes.</strong> The button beside the pushpin steps the radio through Large, Medium, and Small, and the window shrinks to match; <strong>Settings &rarr; Theme &rarr; Window size</strong> offers the same choice. Medium is 85% of the full radio and Small is 70%, the whole set drawn smaller rather than rearranged. Until you pick one, the radio picks for you: the largest size that fits your screen, so on a small laptop screen it opens at Medium or Small rather than running off the bottom. Once you have chosen, your choice stays. The floating mini radio stays the same size whichever you pick.</p>
 
       <h3>The mini radio</h3>
-      <p>The pushpin in the top bar opens a small strip that floats above every other window &mdash; station, what it is doing, play, volume and a meter &mdash; and tucks the radio&rsquo;s own window out of sight behind it. Its volume slider also answers the mouse wheel, one small step a notch. The expand button on the strip puts the radio back, and so does <strong>Escape</strong>. The strip&rsquo;s close button closes the radio altogether, which is why there is only one of them: Chrome&rsquo;s own back-to-tab button is turned off, so one browser control means one thing.</p>
+      <p>The pushpin in the top bar opens a small strip that floats above every other window &mdash; station, what it is doing, play, volume, and a meter &mdash; and tucks the radio&rsquo;s own window out of sight behind it. Its volume slider also answers the mouse wheel, one small step a notch. The expand button on the strip puts the radio back, and so does <strong>Escape</strong>. The strip&rsquo;s close button closes the radio altogether, which is why there is only one of them: Chrome&rsquo;s own back-to-tab button is turned off, so one browser control means one thing.</p>
       <p>During a slot change the strip says what is about to happen and counts the last thirty seconds down &mdash; <em>Schedule change in 30s</em>, or <em>Schedule play ends in 30s</em>, or <em>Schedule play ends, then freeplay in 30s</em> &mdash; and its fader rides the handover fade exactly as the radio&rsquo;s own does. Double-clicking the fader slides it back to 50. A song title too long for its line scrolls slowly along it, with a gap before it starts again.</p>
       <p>It is a picture-in-picture window, which is the only kind a browser will float above the others. So: <strong>Chrome, Edge, and Firefox 151 or newer.</strong> Safari has no such window and neither does any mobile browser, and there the pushpin is not shown at all rather than offered and broken.</p>
 
@@ -731,7 +731,7 @@ html { scroll-behavior: smooth; }
       <p>To give the shortcut a different theme’s icon, run the script with that theme’s name:</p>
       <div class="cmd">"Win - Create Desktop Shortcut (Chrome).cmd" console</div>
       <p>Settings shows you the exact line to use for whichever theme you are on.</p>
-      <p>The icon has a small logo of the browser it opens in, in its top-left corner, so a Chrome, an Edge, a Firefox and a Brave shortcut side by side are easy to tell apart. The logo comes from the browser installed on your PC. To have the icon without it, add <em>plain</em>:</p>
+      <p>The icon has a small logo of the browser it opens in, in its top-left corner, so a Chrome, an Edge, a Firefox, and a Brave shortcut side by side are easy to tell apart. The logo comes from the browser installed on your PC. To have the icon without it, add <em>plain</em>:</p>
       <div class="cmd">"Win - Create Desktop Shortcut (Chrome).cmd" console plain</div>
       <p>Or right-click the shortcut &rarr; <strong>Properties</strong> &rarr; <strong>Change Icon</strong> and pick any <span class="path">favicon-*.ico</span> in the <span class="path">assets</span> folder. Updates keep whichever icon you chose.</p>
     </section>
@@ -773,7 +773,7 @@ html { scroll-behavior: smooth; }
       <p>The file is taken only when it has changed since that browser last took it. <strong>Whoever exported last wins.</strong></p>
 
       <h3>On a Mac</h3>
-      <p>Open <span class="path">index.html</span> in Chrome, Edge or Safari. There is no script for it; the shortcut button next to Settings hands you a <span class="path">.fileloc</span> file instead, which you drag from Downloads to the Desktop. If Finder refuses to open it, drag the address out of your browser’s address bar onto the Desktop — that always works.</p>
+      <p>Open <span class="path">index.html</span> in Chrome, Edge, or Safari. There is no script for it; the shortcut button next to Settings hands you a <span class="path">.fileloc</span> file instead, which you drag from Downloads to the Desktop. If Finder refuses to open it, drag the address out of your browser’s address bar onto the Desktop — that always works.</p>
       <p>Safari plays everything here and handles HLS stations better than most, with two differences. It will not let a page opened from a file on disk remember anything, so stations and settings do not survive a reload; put the folder on a web server, or use Chrome or Edge, if that matters. And the window will not size or place itself, because that is the shortcut’s doing and the shortcut is a Chrome one.</p>
     </section>
 
@@ -804,12 +804,12 @@ html { scroll-behavior: smooth; }
       <h2 class="sec"><span class="n">08</span>What it does</h2>
 
       <h3>Stations</h3>
-      <p>Add any internet radio stream by name, frequency, colour and URL. Or search for one: Settings has a finder that looks up stations by city and name through a free public directory, shows the call sign and whether it is AM, FM or internet-only, and adds it in one click. The <strong>Add station</strong> key on the radio opens the Stations tab for you.</p>
+      <p>Add any internet radio stream by name, frequency, colour, and URL. Or search for one: Settings has a finder that looks up stations by city and name through a free public directory, shows the call sign and whether it is AM, FM, or internet-only, and adds it in one click. The <strong>Add station</strong> key on the radio opens the Stations tab for you.</p>
       <p>The finder matches the words you type rather than the exact phrase, so <em>99.9 Virgin Radio CKFM-FM</em> finds the listing called <em>99.9 Virgin Radio Toronto</em>, and a station whose name says your city counts as nearby even when the directory has no position for it. A station the directory could not check is still listed, marked <em>not verified, may only play in its home country</em>: its checks are made from overseas, and a station that streams only to its own country fails them every time while playing perfectly well at home.</p>
       <p>A result’s button reads the station list rather than remembering that you pressed it, so a station you add and then delete in the same sitting is offered again straight away — no need to run the search a second time. A station the finder added shows its stream address rather than letting you edit it: that address is the one part of such a station already known to work, and a single changed character is a station that stops playing without saying why. Delete it and search again to replace it. A station you add by hand has an address you type in as before.</p>
 
       <h3>Schedule</h3>
-      <p>Separate weekday and weekend time slots, each choosing a station. A slot hands over at its end time, so <strong>07:00 to 10:00</strong> runs until exactly 10:00 and the next slot picks up there. Slots may run past midnight, and a slot whose two times are the same plays all day. A slot can also force the volume, bass, treble or theme when it starts.</p>
+      <p>Separate weekday and weekend time slots, each choosing a station. A slot hands over at its end time, so <strong>07:00 to 10:00</strong> runs until exactly 10:00 and the next slot picks up there. Slots may run past midnight, and a slot whose two times are the same plays all day. A slot can also force the volume, bass, treble, or theme when it starts.</p>
       <p>Slots cannot be made to collide. What you have just set stays, and anything it runs into is cut back to make room; a slot with nothing left is removed. A line above the cards says what happened, with an <strong>Undo</strong> beside it that puts the whole change back. Adding a slot puts it where there is room and tells you when the day is full. Deleting a station the schedule uses asks whether its slots move to another station or go with it.</p>
       <p>A handover is not a cut. Through the last minute of a slot a hairline runs out along the bottom of the Schedule button, so you can see the change coming. Over the last five seconds the station fades down, and the one replacing it comes up over two seconds once it is playing. The volume control slides with it so you can watch the handover happen, but only the control moves: the number beside it stays where it is, and so does your setting.</p>
       <p>When the last slot of the day ends and nothing follows, the radio either keeps playing or turns itself off — your choice, set under the slots in <strong>Settings → Schedule</strong>, and set separately for weekdays and for the weekend. So the weekdays can stop at bedtime while the weekend carries on.</p>
@@ -821,7 +821,7 @@ html { scroll-behavior: smooth; }
       <ul>
         <li><strong>The broadcasters&rsquo; own feeds.</strong> Stations on StreamTheWorld &mdash; Bell&rsquo;s Virgin Radio and a great many others across North America &mdash; and the Rogers and Corus stations (KiSS, CHFI, Q107, 102.1 The Edge and the rest).</li>
         <li><strong>The station&rsquo;s own streaming server,</strong> where it publishes what it is playing, as many internet-only stations do.</li>
-        <li><strong>The stream itself, on Windows.</strong> Many more stations put the title inside the stream, where a web page is not allowed to read it. Turn on <strong>Settings &rarr; General &rarr; Read titles from the stream itself</strong> and a small helper reads it for the radio: about once a minute it connects to the station for a second, reads the title and hangs up &mdash; about 16&nbsp;KB each time, only while such a station is playing, and it answers nothing but the radio on this computer. It is off until you turn it on.</li>
+        <li><strong>The stream itself, on Windows.</strong> Many more stations put the title inside the stream, where a web page is not allowed to read it. Turn on <strong>Settings &rarr; General &rarr; Read titles from the stream itself</strong> and a small helper reads it for the radio: about once a minute it connects to the station for a second, reads the title, and hangs up &mdash; about 16&nbsp;KB each time, only while such a station is playing, and it answers nothing but the radio on this computer. It is off until you turn it on.</li>
       </ul>
       <p>When a station repeats part of a title &mdash; <em>Dangerous (feat. Akon) [feat. Akon]</em> &mdash; it is shown once, and a featured artist already named beside the artist is not named again. Labels that only say which release a recording is from, such as <em>[Album Version]</em> or <em>(Explicit)</em>, are left off. A title too long for its line scrolls slowly along it once the new-song pulse has finished, the same way on the main radio and the mini radio. Titles sent all in capitals are shown in ordinary title case; anything else is shown as the station spells it, so a title an artist writes in lower case stays that way. On some stations the next song&rsquo;s title appears while the presenter is still talking &mdash; the station has already moved on to it, and the radio shows what the station says. <strong>Settings &rarr; General &rarr; Show song titles</strong> turns the whole thing off.</p>
 
@@ -832,7 +832,7 @@ html { scroll-behavior: smooth; }
       <table class="themes">
         <thead><tr><th>Theme</th><th>What it is</th></tr></thead>
         <tbody>
-          <tr><td>Analogue dial</td><td>Walnut, brass, a lit glass scale and a real VU meter</td></tr>
+          <tr><td>Analogue dial</td><td>Walnut, brass, a lit glass scale, and a real VU meter</td></tr>
           <tr><td>Broadcast console</td><td>Matte rack panel, a segment readout, segmented LEDs</td></tr>
           <tr><td>Rams minimal</td><td>Off-white, hairline rules, one orange marker</td></tr>
           <tr><td>Editorial</td><td>Type-led, a colour per station, a bank of level bars</td></tr>
@@ -861,7 +861,7 @@ html { scroll-behavior: smooth; }
       <p>Streams drop. The radio watches for silence and dropped connections and reconnects on its own, backing off from two seconds to thirty, and returns to whatever the schedule says or the last station that worked.</p>
 
       <h3>Backup</h3>
-      <p><strong>Settings → Service</strong> exports everything to one file and imports it back. Everything means everything: the stations, the schedule, whether the schedule is switched on, the theme, the volume and the tone. The file is saved beside <span class="path">index.html</span>, which is also how settings move between browsers &mdash; see <a href="#browser">Choosing a browser</a>.</p>
+      <p><strong>Settings → Service</strong> exports everything to one file and imports it back. Everything means everything: the stations, the schedule, whether the schedule is switched on, the theme, the volume, and the tone. The file is saved beside <span class="path">index.html</span>, which is also how settings move between browsers &mdash; see <a href="#browser">Choosing a browser</a>.</p>
       <p>Each file records the version that wrote it and the date and time, to the second, so two of them on a desktop can be told apart. Importing says which version it came from. A file written by an older version is read and brought forward without asking.</p>
     </section>
 
@@ -870,7 +870,7 @@ html { scroll-behavior: smooth; }
       <p>Hold either <kbd>Shift</kbd> key and a small red <strong>REC</strong> button appears beside play. Press it to start, press it again to stop. It stays visible while it is recording whether you are holding <kbd>Shift</kbd> or not, and the dot on it blinks so you can see at a glance that it is running. When you stop it, it turns green and reads <strong>SAVED</strong> for a few seconds before it goes, so you know the file was written.</p>
       <p>The file lands in your Downloads folder, named for when it started and how long it ran:</p>
       <div class="cmd">DSRadio-260913191404-7.m4a      started 2026-09-13 19:14:04, ran 7 s</div>
-      <p>It is AAC in an <span class="path">.m4a</span> file, about 96 kbps, which is roughly 45 MB an hour and opens by double-click on Windows, macOS, a phone or a car stereo.</p>
+      <p>It is AAC in an <span class="path">.m4a</span> file, about 96 kbps, which is roughly 45 MB an hour and opens by double-click on Windows, macOS, a phone, or a car stereo.</p>
       <p>What is recorded is the broadcast, not what comes out of your speakers. Turning the volume down, or dialling in bass for the room, changes what you hear and not what lands in the file, so a recording made quietly is not a quiet recording.</p>
       <div class="note">
         <p class="lede">Two things it will not do</p>
@@ -926,7 +926,7 @@ html { scroll-behavior: smooth; }
       <p><strong>Nothing is installed to make that happen.</strong> There is no service, no scheduled task, nothing written to the registry for it, and nothing running when the radio is not &mdash; the same promise <span class="path">Win - Start with Windows (On-Off).cmd</span> makes, and it is still kept. The updating is the opener doing one more thing on its way past and then exiting, which is what a scheduled task would have been for, without being one.</p>
       <p>The page itself still installs nothing, and still cannot: a page opened from a disk has no way to run a program, and one that could would be a hole worth more than the convenience. All of the above is the launcher &mdash; the script the shortcut actually points at, which already ran at every launch.</p>
       <p>Three things it will not do. It never touches anything outside the folder it was opened from. It checks the archive before it writes a single file, so a truncated download is nothing having happened rather than half an app. And it fails quietly &mdash; offline, behind a proxy, read-only folder &mdash; and tries again tomorrow, because the radio is already open and playing and an update is never worth interrupting that.</p>
-      <p>An update replaces every file in the app folder and loses nothing, because your stations, schedule and settings are not in it &mdash; they are in the browser profile. Anything else you left beside <span class="path">index.html</span>, such as a settings seed, survives as well: the update unpacks over the top rather than clearing the folder out first.</p>
+      <p>An update replaces every file in the app folder and loses nothing, because your stations, schedule, and settings are not in it &mdash; they are in the browser profile. Anything else you left beside <span class="path">index.html</span>, such as a settings seed, survives as well: the update unpacks over the top rather than clearing the folder out first.</p>
       <p><strong>Check now</strong>, next to that switch, asks straight away instead of waiting for the day to turn over. It says <em>Up to date</em> when there is nothing new, names the version when there is, and goes quiet while the switch is off.</p>
     </section>
 
@@ -949,7 +949,7 @@ html { scroll-behavior: smooth; }
         <dd>Windows is set to reduce animation &mdash; <strong>Settings &rarr; Accessibility &rarr; Visual effects &rarr; Animation effects</strong>, which is often off on a work machine. That setting turns off every animation in this app, and scrolling is one of them. A name you cannot read is information lost rather than motion saved, so <strong>Settings &rarr; General</strong> offers <strong>Scroll long names anyway</strong> whenever it detects that. Nothing else starts moving.</dd>
 
         <dt>The lamp blinks amber and green, and it says no audio</dt>
-        <dd>The stream is connected and arriving, and carrying silence. That is the station's end, not yours &mdash; a dead encoder or genuine dead air. The radio re-tunes itself after 10 seconds of it, and again after 30, 90 and 120 seconds, which usually lands on a different server and fixes it. After four goes it stops trying and leaves the lamp saying so, rather than interrupting a station that is simply off the air. It can only notice this where the meter works, so a station that blocks the meter will not be caught.</dd>
+        <dd>The stream is connected and arriving, and carrying silence. That is the station's end, not yours &mdash; a dead encoder or genuine dead air. The radio re-tunes itself after 10 seconds of it, and again after 30, 90, and 120 seconds, which usually lands on a different server and fixes it. After four goes it stops trying and leaves the lamp saying so, rather than interrupting a station that is simply off the air. It can only notice this where the meter works, so a station that blocks the meter will not be caught.</dd>
 
         <dt>A station will not play</dt>
         <dd>Check the URL plays in a browser tab on its own. Some directory entries are playlist files rather than streams; the finder flags those before you add them.</dd>

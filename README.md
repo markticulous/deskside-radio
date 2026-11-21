@@ -12,7 +12,7 @@ Deskside Radio is free and always will be. If it keeps you company, you can [buy
 
 Download **Win-Install-or-Update-Deskside-Radio.cmd** from the [latest release](https://github.com/markticulous/deskside-radio/releases/latest) and double-click it.
 
-That's all — it installs the radio, puts a shortcut on your Desktop and opens it.
+That's all — it installs the radio, puts a shortcut on your Desktop, and opens it.
 
 If there is no Deskside Radio shortcut on the Desktop yet it asks which browser to open in, offering only the ones installed — **C** for Chrome, **E** for Edge, **F** for Firefox, **B** for Brave — and pressing Enter takes the first offered. With one browser it asks nothing and uses that one; with none of the four, the shortcut opens the radio in the default browser, which needs a click before it plays. If there are already shortcuts it asks nothing and rewrites the ones that are there, which matters more than it sounds: a `.lnk` holds the full path to the app folder, so an install that moved leaves every shortcut, and the Startup entry, aimed at where the folder used to be.
 
@@ -38,7 +38,7 @@ The old way still works and is unchanged — download `deskside-radio.zip`, unzi
 "Win - Create Desktop Shortcut (Chrome).cmd" console
 ```
 
-With no argument it uses the analogue dial icon. The icon carries the browser's logo in its top-left corner, on a thin dark disc, so the Chrome, Edge, Firefox and Brave shortcuts can be told apart on one Desktop; add `plain` (`"Win - Create Desktop Shortcut (Chrome).cmd" console plain`) for the icon without it. The logo is never shipped: `assets/shortcut-icon.ps1` takes it from the browser installed on that PC and draws it onto the theme's icon there, into `assets/badged/`, which is gitignored. Every update rewrites the shortcuts, and keeps what each one had — the theme, a plain icon, or an icon chosen in Properties that is not ours at all — except that a plain icon from before badges existed gets the badge once.
+With no argument it uses the analogue dial icon. The icon carries the browser's logo in its top-left corner, on a thin dark disc, so the Chrome, Edge, Firefox, and Brave shortcuts can be told apart on one Desktop; add `plain` (`"Win - Create Desktop Shortcut (Chrome).cmd" console plain`) for the icon without it. The logo is never shipped: `assets/shortcut-icon.ps1` takes it from the browser installed on that PC and draws it onto the theme's icon there, into `assets/badged/`, which is gitignored. Every update rewrites the shortcuts, and keeps what each one had — the theme, a plain icon, or an icon chosen in Properties that is not ours at all — except that a plain icon from before badges existed gets the badge once.
 
 The app's own shortcut button shows the exact line to run, because a web page is not allowed to write a shortcut file itself — Chrome renames `.url` downloads to `.download`, on the grounds that such a file can point anywhere.
 
@@ -58,7 +58,7 @@ There used to be a fourth flag, `--allow-file-access-from-files`, so that the se
 
 The separate `--user-data-dir` is not optional: a browser reads these flags once, at startup, so one that is already running would take the page and quietly drop them.
 
-That separate profile is also why the radio opens with nothing in it the first time. To bring your stations, schedule and theme across, export them from **Settings → Service → Export settings** and leave the resulting `deskside-radio-settings.js` beside `index.html`. The first launch reads it once and then keeps its own settings from there. It doubles as a way to ship a machine a ready-made setup.
+That separate profile is also why the radio opens with nothing in it the first time. To bring your stations, schedule, and theme across, export them from **Settings → Service → Export settings** and leave the resulting `deskside-radio-settings.js` beside `index.html`. The first launch reads it once and then keeps its own settings from there. It doubles as a way to ship a machine a ready-made setup.
 
 The export is a `.js` file rather than a `.json` one for the reason above: a page can load its own script without being granted the run of the disk. Inside it is the same JSON with `window.DESKSIDE_SEED =` in front, and **Import settings** still reads either shape, so older exports keep working.
 
@@ -93,7 +93,7 @@ Each has its own browser profile, so stations and settings do not carry between 
 
 **Firefox is the odd one.** It has no `--app`, having dropped site-specific browsers, so the radio opens in an ordinary window with a tab strip above it — F11 for fullscreen if that bothers you. Autoplay is not a command-line flag there either, it is a preference, so the script writes a `user.js` into the profile it creates setting `media.autoplay.default` to 0. That is why the profile is made by the script rather than left to Firefox.
 
-It goes through the same launcher as Chrome and Edge, which sizes the window: Firefox has no `--window-size` and will not let a page resize a window with tabs, but it keeps window geometry in the profile's `xulstore.json`, so the launcher writes 1133×742 there before every start — every start, because Firefox writes its last size back on exit — and keeps the position you left it at, unless that is off every screen. The profile's `userChrome.css` hides the tab strip, toolbar and maximise button, and `browser.tabs.inTitlebar = 0` gives it Windows' own title bar, so it looks like the Chrome app window; measured, its frame is then 14×38 against Chrome's 15×38, which is where 1133×742 comes from. `ui.systemUsesDarkTheme` darkens Firefox's own chrome, and the cache is capped at 4 MB with the DRM plugin and telemetry off. The Safe Browsing and certificate-revocation lists are off too, and removed — 29 MB between them, for a page that is a local file — along with the OpenH264 video plugin. Firefox then no longer checks whether a stream site's certificate has been revoked. Some 40 MB more is rebuilt by Firefox at every start — its startup cache and its own settings database — and is left alone, because deleting it frees nothing that lasts.
+It goes through the same launcher as Chrome and Edge, which sizes the window: Firefox has no `--window-size` and will not let a page resize a window with tabs, but it keeps window geometry in the profile's `xulstore.json`, so the launcher writes 1133×742 there before every start — every start, because Firefox writes its last size back on exit — and keeps the position you left it at, unless that is off every screen. The profile's `userChrome.css` hides the tab strip, toolbar, and maximise button, and `browser.tabs.inTitlebar = 0` gives it Windows' own title bar, so it looks like the Chrome app window; measured, its frame is then 14×38 against Chrome's 15×38, which is where 1133×742 comes from. `ui.systemUsesDarkTheme` darkens Firefox's own chrome, and the cache is capped at 4 MB with the DRM plugin and telemetry off. The Safe Browsing and certificate-revocation lists are off too, and removed — 29 MB between them, for a page that is a local file — along with the OpenH264 video plugin. Firefox then no longer checks whether a stream site's certificate has been revoked. Some 40 MB more is rebuilt by Firefox at every start — its startup cache and its own settings database — and is left alone, because deleting it frees nothing that lasts.
 
 What a Firefox page cannot do — move or size its own window — the watcher does from outside: `strip-fit.ps1 -Firefox` locks both windows' size and, when the mini radio is pinned, moves the radio window past the edge of the screen and puts it back on unpin. Firefox keeps drawing it there, so the mini radio's visualiser does not stop. Each browser family has its own watcher, told apart by Firefox's title suffix: with one shared, a Firefox watcher took Chrome's windows for Firefox's and broke Chrome's pin.
 
@@ -125,14 +125,14 @@ The fit itself used to resize the window three times while the user watched. Two
 
 ## What it does
 
-- **Stations.** Any stream URL with a name, frequency, colour and tagline. A built-in finder looks up stations near a city through [radio-browser](https://www.radio-browser.info/), which is public and key-free. A result reads its button from the station list rather than remembering that it was pressed, so a station added and then deleted in the same sitting is offered again. A station the finder added shows its stream address rather than offering it for editing — it is the one part of such a station already known to work, and a changed character is a station that stops playing with nothing to say why. One added by hand still has an address you can type.
-- **Schedule.** Weekday and weekend time slots, each choosing a station and optionally forcing volume, bass, treble or theme when it starts. A slot hands over at its end time: `07:00` to `10:00` runs from `07:00:00` and stops at `10:00:00`, so an adjacent slot starting at `10:00` picks it up cleanly. Slots may run past midnight, and one whose two times are the same plays all day. A handover is announced and eased rather than sprung — see below.
+- **Stations.** Any stream URL with a name, frequency, colour, and tagline. A built-in finder looks up stations near a city through [radio-browser](https://www.radio-browser.info/), which is public and key-free. A result reads its button from the station list rather than remembering that it was pressed, so a station added and then deleted in the same sitting is offered again. A station the finder added shows its stream address rather than offering it for editing — it is the one part of such a station already known to work, and a changed character is a station that stops playing with nothing to say why. One added by hand still has an address you can type.
+- **Schedule.** Weekday and weekend time slots, each choosing a station and optionally forcing volume, bass, treble, or theme when it starts. A slot hands over at its end time: `07:00` to `10:00` runs from `07:00:00` and stops at `10:00:00`, so an adjacent slot starting at `10:00` picks it up cleanly. Slots may run past midnight, and one whose two times are the same plays all day. A handover is announced and eased rather than sprung — see below.
 - **Themes.** Analogue dial, broadcast console, Rams minimal, editorial, retro 8-bit, departures board, Marconi deco, Model One. Each has its own desktop icon. A few surprises turn up in **Settings → Theme** through the year, too. The departures board turns its panels when the station changes, and again when you first arrive on it from another theme — once the Settings drawer has finished closing, so the turn is not spent behind it.
 - **Watchdog.** A frozen media clock plus a starved buffer means the stream died; it reconnects with exponential backoff rather than sitting silent.
-- **Silence watch.** The harder case: the connection is fine, the clock is advancing, and there is no sound. Nothing in the transport can see that, so the meter is asked instead — below −60 dBFS for five unbroken seconds while the transport says Live, and the lamp starts alternating amber and green and the line reads *Stream detected · no audio*. It then re-tunes after 10 seconds of silence, and again after 30, 90 and 120 seconds if it is still quiet, before giving up and leaving the lamp saying so. Four attempts, because a station that is simply off the air overnight should not be hammered all night. Only works where the meter does: a stream that refuses CORS has no analyser on it, so silence cannot be told from sound and nothing is claimed.
+- **Silence watch.** The harder case: the connection is fine, the clock is advancing, and there is no sound. Nothing in the transport can see that, so the meter is asked instead — below −60 dBFS for five unbroken seconds while the transport says Live, and the lamp starts alternating amber and green and the line reads *Stream detected · no audio*. It then re-tunes after 10 seconds of silence, and again after 30, 90, and 120 seconds if it is still quiet, before giving up and leaving the lamp saying so. Four attempts, because a station that is simply off the air overnight should not be hammered all night. Only works where the meter does: a stream that refuses CORS has no analyser on it, so silence cannot be told from sound and nothing is claimed.
 - **Memory.** Theme, station, volume and per-station tone come back exactly as you left them — unless a schedule slot covering that moment says otherwise, in which case the schedule wins.
 - **Song titles.** While a station plays, the line under its name shows the artist and title of the song that is on, for stations that say what they are playing — see [Song titles](#song-titles) below.
-- **Play on launch.** Starts a station the moment the app opens, with no click at all when it is opened through the shortcut above. In **Settings → General**, with **Start when you sign in**, the update check and the song-title switches.
+- **Play on launch.** Starts a station the moment the app opens, with no click at all when it is opened through the shortcut above. In **Settings → General**, with **Start when you sign in**, the update check, and the song-title switches.
 
 ### What a handover looks like
 
@@ -157,14 +157,14 @@ The line under the station name shows the song on now — *Artist — Title* —
 
 | Source | Stations | Notes |
 |---|---|---|
-| Rogers' feed | KiSS, CHFI and Rogers' other stations | One feed for all of them, about 11 KB every 10 seconds while one plays. Their stream codes are mapped to call letters in `app.js`; a station added since is simply not looked up. |
+| Rogers' feed | KiSS, CHFI, and Rogers' other stations | One feed for all of them, about 11 KB every 10 seconds while one plays. Their stream codes are mapped to call letters in `app.js`; a station added since is simply not looked up. |
 | StreamTheWorld | Virgin Radio and thousands of others | Looked up by the mount in the stream address. |
 | Corus | Q107, 102.1 The Edge, CFOX … | A half-kilobyte file per station. It is JSONP — a script, not data — so it is run in a sandboxed frame that can only post back the artist and title. |
 | AzuraCast | many internet-only stations | `/api/nowplaying/<station>` on the stream's own server. |
 | Icecast | many internet-only stations | The server's `status-json.xsl`, where the station has left it open. |
 | The stream itself (Windows) | most of the rest | Off unless **Settings → General → Read titles from the stream itself** is on. A page may not ask a stream for its titles — the request needs a header the servers will not clear for a page — so `strip-fit.ps1` runs a small helper on a thread of its own: it listens on the loopback address only, answers only requests carrying a key it writes to `assets/now-playing.js` for the page each session, and for each request connects to the station, reads to the first title (about 16 KB, a second of audio) and hangs up. Asked once a minute. |
 
-Titles in all capitals are put into title case; anything with a lower-case letter is left as the station spells it. A bracketed part that repeats an earlier one is dropped (`dropRepeats` in `app.js`): some feeds add the featured artist to a title that already carries it, as in *Dangerous (feat. Akon) [feat. Akon]*. The comparison ignores case, spacing and the kind of bracket, and reads feat., ft. and featuring as one word. A featured artist already named outside the brackets counts as said, so *Shakira featuring Wyclef Jean — Hips Don’t Lie (Featuring Wyclef Jean)* loses the bracket, and a part that only names the release — *[Album Version]*, *(Single Version)*, *(Explicit)* — is dropped as well. A title too long for its line scrolls along it continuously, on the main radio as on the mini radio, once the blink that marks a new song has finished; a later lookup that finds the same song leaves the scroll where it is. On a chunked (HLS) stream a change waits until the player has caught up with it, since such a stream plays some way behind live. Rogers rebuilds its feed only every 30 seconds (`Cache-Control: max-age=30`), so the radio may not see a change for a while after it happens, and the wait is counted from when the song most likely changed rather than from when the radio noticed. Counted the other way, the two delays stacked and a title came up well into its song. A title can still be a few seconds late; it should not arrive before its song. Some stations change the title when the song before ends, while the presenter is still talking; that is what they report, and the radio shows it.
+Titles in all capitals are put into title case; anything with a lower-case letter is left as the station spells it. A bracketed part that repeats an earlier one is dropped (`dropRepeats` in `app.js`): some feeds add the featured artist to a title that already carries it, as in *Dangerous (feat. Akon) [feat. Akon]*. The comparison ignores case, spacing, and the kind of bracket, and reads feat., ft. and featuring as one word. A featured artist already named outside the brackets counts as said, so *Shakira featuring Wyclef Jean — Hips Don’t Lie (Featuring Wyclef Jean)* loses the bracket, and a part that only names the release — *[Album Version]*, *(Single Version)*, *(Explicit)* — is dropped as well. A title too long for its line scrolls along it continuously, on the main radio as on the mini radio, once the blink that marks a new song has finished; a later lookup that finds the same song leaves the scroll where it is. On a chunked (HLS) stream a change waits until the player has caught up with it, since such a stream plays some way behind live. Rogers rebuilds its feed only every 30 seconds (`Cache-Control: max-age=30`), so the radio may not see a change for a while after it happens, and the wait is counted from when the song most likely changed rather than from when the radio noticed. Counted the other way, the two delays stacked and a title came up well into its song. A title can still be a few seconds late; it should not arrive before its song. Some stations change the title when the song before ends, while the presenter is still talking; that is what they report, and the radio shows it.
 
 Anybody updating from before 1.7.0 is told once, on that line, after the version announcement.
 
@@ -259,9 +259,9 @@ It is a script and not a switch in Settings for one reason: the app's settings l
 
 **On macOS and Linux** the notice reads **get it from GitHub** and links to the releases page. Take `deskside-radio.zip`, unpack it over your app folder, and reopen the radio. There is no installer to run and nothing to uninstall.
 
-Either way your stations, schedule and settings are untouched — see below for why.
+Either way your stations, schedule, and settings are untouched — see below for why.
 
-**Nothing is installed to make that happen.** There is no service, no scheduled task, nothing written to the registry for it and nothing running when the radio is not — the same promise `Win - Start with Windows (On-Off).cmd` makes, and it is still kept. The updating is the opener doing one more thing on its way past and then exiting, which is what a scheduled task would have been for, without being one. A scheduled task is also the textbook shape of persistence malware, gets blocked on managed machines, and deserves to be.
+**Nothing is installed to make that happen.** There is no service, no scheduled task, nothing written to the registry for it, and nothing running when the radio is not — the same promise `Win - Start with Windows (On-Off).cmd` makes, and it is still kept. The updating is the opener doing one more thing on its way past and then exiting, which is what a scheduled task would have been for, without being one. A scheduled task is also the textbook shape of persistence malware, gets blocked on managed machines, and deserves to be.
 
 The page itself still installs nothing and still cannot: a `file://` page has no way to run a local script, and one that could would be a hole worth more than the convenience. Everything above is the launcher, which is ours, already runs at every launch, and is the one piece with permission to act.
 
@@ -269,7 +269,7 @@ Three things it will not do. It never touches anything outside the app folder it
 
 None of this applies to macOS or Linux, where there is no installer and the launcher is a shell script that opens the browser and stops.
 
-Your stations, schedule and settings are not in the app folder. They live in the browser profile at `%LOCALAPPDATA%\DesksideRadio\profile-chrome`, so an update replaces every file in the install and loses nothing. Anything else you left beside `index.html` — a `deskside-radio-settings.js` seed, for instance — survives too: the update unpacks over the top rather than clearing the folder first.
+Your stations, schedule, and settings are not in the app folder. They live in the browser profile at `%LOCALAPPDATA%\DesksideRadio\profile-chrome`, so an update replaces every file in the install and loses nothing. Anything else you left beside `index.html` — a `deskside-radio-settings.js` seed, for instance — survives too: the update unpacks over the top rather than clearing the folder first.
 
 ### The registry
 
@@ -329,7 +329,7 @@ What is left over is an internet-only station, which genuinely has no dial posit
 
 A station can answer perfectly and have nothing behind it. BBC World Service serves a valid HLS playlist, with CORS, listing one variant that has returned `410 Gone` since the stream was retired — so the app dutifully handed a dead playlist to the audio element and reconnected forever.
 
-Each rung of an HLS ladder is now asked whether it is there before any of it is played. If none of them are, the radio says **Stream is gone · check the station**, lights the lamp a steady amber — not the blinking amber of connecting, because it has finished and found nothing — and stops retrying. Only `400`, `403`, `404` and `410` count. A network error with no status at all stays temporary, so being offline is never mistaken for a station closing down. Pressing play clears what it learned and looks again.
+Each rung of an HLS ladder is now asked whether it is there before any of it is played. If none of them are, the radio says **Stream is gone · check the station**, lights the lamp a steady amber — not the blinking amber of connecting, because it has finished and found nothing — and stops retrying. Only `400`, `403`, `404`, and `410` count. A network error with no status at all stays temporary, so being offline is never mistaken for a station closing down. Pressing play clears what it learned and looks again.
 
 ## The clock reads either way
 
@@ -357,7 +357,7 @@ One trap, recorded because it cost a round: the readout's exemption for the cell
 
 When there are more keys than fit, the list scrolls, and the bar is a slide pot: a groove with a slider in it, in each theme's own finish. It is drawn with `::-webkit-scrollbar`, which Chrome ignores entirely once the standard `scrollbar-width` or `scrollbar-color` is set on the same element; that is why the plain Windows bar, arrows and all, was showing before. The standard properties are now given only where `::-webkit-scrollbar` is not supported, which is Firefox, where the bar is thin and recoloured instead.
 
-Three faces are left out of it entirely — the segment display, the split-flap board and the 8-bit matrix. Those are made of cells, and a cell is lit or it is not; there is no half-lit state to fade through, and the edge of the window is simply a row of cells nobody is driving. Feathering them read as a photograph of a screen rather than as the screen.
+Three faces are left out of it entirely — the segment display, the split-flap board, and the 8-bit matrix. Those are made of cells, and a cell is lit or it is not; there is no half-lit state to fade through, and the edge of the window is simply a row of cells nobody is driving. Feathering them read as a photograph of a screen rather than as the screen.
 
 The switching costs almost nothing. Each edge is a registered custom property holding its current width, so the mask is one static gradient and the only thing that moves is a number in it — with a short ramp at each change and a long flat either side, rather than a gradient re-resolved on every frame. The marquee itself was deliberately moved to a compositor transform to keep it off the main thread, and a mask animated the whole way round would have put it straight back.
 
@@ -367,7 +367,7 @@ The way home is quick: nobody reads a name backwards, so the only thing the retu
 
 Windows' **Accessibility → Visual effects → Animation effects**, off by default on a lot of managed machines, makes Chrome report `prefers-reduced-motion: reduce`. The app honours it: every animation stops, scrolling included.
 
-Scrolling a name that does not fit is the one animation here that carries information rather than decorating — without it the end of the name is not slow, it is missing. So **Settings → General** grows a **Scroll long names anyway** switch, shown only when the system is actually asking for reduced motion. It re-enables the readout and preset marquees and nothing else; the split-flap reveal, the VFD flicker and the rest stay off.
+Scrolling a name that does not fit is the one animation here that carries information rather than decorating — without it the end of the name is not slow, it is missing. So **Settings → General** grows a **Scroll long names anyway** switch, shown only when the system is actually asking for reduced motion. It re-enables the readout and preset marquees and nothing else; the split-flap reveal, the VFD flicker, and the rest stay off.
 
 It has to be `!important` to work, which is unusual enough to explain: the reduced-motion block carries `.tuner *, .tuner *::before, .tuner *::after { animation: none !important }`, and nothing beats an `!important` on a universal selector by being more specific.
 
@@ -385,7 +385,7 @@ A window dragged hard into the top-left corner is the one position that cannot b
 
 ### Three sizes
 
-Large, Medium and Small: the radio as built, 85% and 70%. The button beside the pushpin steps through them and **Settings → Theme → Window size** offers the same choice; either applies at once and the window refits. A page cannot turn the browser's own zoom, so this is CSS `zoom` on the page, and a few things had to be taught about it, all measured in Edge:
+Large, Medium, and Small: the radio as built, 85% and 70%. The button beside the pushpin steps through them and **Settings → Theme → Window size** offers the same choice; either applies at once and the window refits. A page cannot turn the browser's own zoom, so this is CSS `zoom` on the page, and a few things had to be taught about it, all measured in Edge:
 
 - `getBoundingClientRect` answers in zoomed pixels while offset sizes, padding and authored lengths stay in the page's own. Everything that lays something out from a rect goes through `TunerUI.rect()` (and a copy in `seasonal.js`), which hands the rect back in the page's pixels. The window fit multiplies by the zoom instead, since a window is sized in real pixels.
 - `vw` and `vh` are not scaled with the rest, so every use is divided by `--z`, which the page sets alongside the zoom.
@@ -398,7 +398,7 @@ The floating mini radio is not scaled, and neither is the placard left in the ma
 
 ## The mini radio
 
-The pushpin in the top bar opens a small strip that floats above every other window — station, what it is doing, play, volume and a meter — and tucks the radio's own window out of sight behind it. Its volume slider also answers the mouse wheel, one step (0.4 dB) a notch. The expand button on the strip puts the radio back, and so does **Escape**. The strip's close button closes the radio altogether, which is why there is only one of them: Chrome's own back-to-tab button is turned off, so one browser control means one thing.
+The pushpin in the top bar opens a small strip that floats above every other window — station, what it is doing, play, volume, and a meter — and tucks the radio's own window out of sight behind it. Its volume slider also answers the mouse wheel, one step (0.4 dB) a notch. The expand button on the strip puts the radio back, and so does **Escape**. The strip's close button closes the radio altogether, which is why there is only one of them: Chrome's own back-to-tab button is turned off, so one browser control means one thing.
 
 During a slot change the strip says what is about to happen and counts the last thirty seconds down — *Schedule change in 30s*, or *Schedule play ends in 30s*, or *Schedule play ends, then freeplay in 30s* — and its fader rides the handover fade exactly as the radio's own does. Double-clicking the fader slides it back to 50.
 
@@ -408,7 +408,7 @@ It is a picture-in-picture window, which is the only kind a browser will float a
 
 ### The window nothing can size, and the one process this project leaves running
 
-A page cannot decide how big one of these windows is. Chrome ignores the size it is given — 440×150, 440×240 and 600×400 were each measured opening at 1119×700, which is simply its default for the display — and although the window can be resized afterwards, that needs a live user gesture, and the gesture that opened it was spent opening it.
+A page cannot decide how big one of these windows is. Chrome ignores the size it is given — 440×150, 440×240, and 600×400 were each measured opening at 1119×700, which is simply its default for the display — and although the window can be resized afterwards, that needs a live user gesture, and the gesture that opened it was spent opening it.
 
 So on Windows the opener starts `strip-fit.ps1` beside the radio. It is the only thing this project leaves running and the only file in the folder nobody is meant to double-click. It waits for the floating window, sets it to the right size, takes its resize grip off so it cannot be dragged to some other shape, and does nothing else. It knows the floating window by its title, or, where a browser captions it with the page's file path instead (some Edge builds do), by the radio's folder in that path. It stops once the radio's window has been gone for three seconds together — a single glance missed it while the strip was opening and stopped too early — with a twelve-hour backstop in case it never sees that happen, and only one ever runs at a time.
 
@@ -450,9 +450,9 @@ Deleting the file costs nothing except that the next run in that folder installs
 
 ## Removing it
 
-`Win - Uninstall Deskside Radio.cmd` ships inside the zip, so it is sitting in the app folder. Double-click it and it removes that folder and every shortcut the scripts wrote — on the Desktop, in the Startup folder and in the Start menu. Shortcuts are found three ways: by name (`Deskside Radio*.lnk`), by where they point, and by whether their target, working directory or arguments name a Deskside Radio folder at all. That third test was added for the stale Startup entry above — its target was `chrome.exe`, which very much exists, and the folder it pointed into was not this one, so neither of the first two reached it and it survived every uninstall.
+`Win - Uninstall Deskside Radio.cmd` ships inside the zip, so it is sitting in the app folder. Double-click it and it removes that folder and every shortcut the scripts wrote — on the Desktop, in the Startup folder, and in the Start menu. Shortcuts are found three ways: by name (`Deskside Radio*.lnk`), by where they point, and by whether their target, working directory or arguments name a Deskside Radio folder at all. That third test was added for the stale Startup entry above — its target was `chrome.exe`, which very much exists, and the folder it pointed into was not this one, so neither of the first two reached it and it survived every uninstall.
 
-Your stations, schedule and settings are in the browser profile, not the app folder, so they survive by default. All five profile names are checked — `profile`, `profile-chrome`, `profile-edge`, `profile-firefox`, `profile-brave` — named rather than wildcarded, because this is the line that deletes somebody's stations and it should be possible to read it and know exactly what it can reach. It asks about them separately at the end, and the answer you get by pressing Enter is to keep them — that is the one part of this that reinstalling cannot undo.
+Your stations, schedule, and settings are in the browser profile, not the app folder, so they survive by default. All five profile names are checked — `profile`, `profile-chrome`, `profile-edge`, `profile-firefox`, `profile-brave` — named rather than wildcarded, because this is the line that deletes somebody's stations and it should be possible to read it and know exactly what it can reach. It asks about them separately at the end, and the answer you get by pressing Enter is to keep them — that is the one part of this that reinstalling cannot undo.
 
 When the install was in its default place it also removes `%LOCALAPPDATA%\DesksideRadio` itself, the folder the app and the profile sit side by side in. That is the whole point of putting them there: everything the radio ever writes is under one folder, and an uninstall that leaves that folder standing has not finished. It is removed with `rd` and no `/s`, which only works on an empty directory — so keeping your settings simply makes the call fail quietly and the folder stays, holding the profile. It is only ever attempted at the default path: an install at `D:\Radio` has `D:\` above it, and that is emphatically not ours to remove.
 
@@ -494,7 +494,7 @@ node tools/build-dist.js
 
 That writes `dist/` — `index.html` plus the theme icons, the shortcut helpers, the licence and `User Reference Guide.html`. The icons are separate files because Windows reads them off disk rather than out of a page.
 
-`User Reference Guide.html` is the manual: a user guide style description of the app, its features and functions. It sits beside `index.html` here as well as in the download, because **Settings → Service → Open the guide** looks in the app's own folder, so a copy run straight from this repository has to find the same file. It is a page rather than plain text because nothing shipped with Windows, macOS or Linux renders Markdown — a browser hands you a local `.md` as raw text in a `<pre>` — while every one of those machines has a browser. The link opens it in a window of its own, sized and centred on the screen the radio is on — 1000×1240 where there is room, and clamped to the screen less 80px where there is not, so a 1366×768 laptop gets a window that fits it rather than one that hangs off it. The guide has its own search in the bar across the top: four characters or more, matched against the whole text rather than the headings, listing each section it appears in with a count and marking every hit on the page.
+`User Reference Guide.html` is the manual: a user guide style description of the app, its features and functions. It sits beside `index.html` here as well as in the download, because **Settings → Service → Open the guide** looks in the app's own folder, so a copy run straight from this repository has to find the same file. It is a page rather than plain text because nothing shipped with Windows, macOS, or Linux renders Markdown — a browser hands you a local `.md` as raw text in a `<pre>` — while every one of those machines has a browser. The link opens it in a window of its own, sized and centred on the screen the radio is on — 1000×1240 where there is room, and clamped to the screen less 80px where there is not, so a 1366×768 laptop gets a window that fits it rather than one that hangs off it. The guide has its own search in the bar across the top: four characters or more, matched against the whole text rather than the headings, listing each section it appears in with a count and marking every hit on the page.
 
 This file, `README.md`, is the one for GitHub and for anyone reading the source.
 
@@ -515,7 +515,7 @@ The installer always fetches `releases/latest/download/deskside-radio.zip` — t
 | `radio-directory.js` | City lookup and station search |
 | `tuner-ui.js` | Dial needle, name fitting |
 | `tests/` | Unit tests: `node --test tests/*.test.js` |
-| `tools/` | Icon, favicon and distribution builds |
+| `tools/` | Icon, favicon, and distribution builds |
 | `previews/` | Static design pages for themes and byline options |
 
 ## Tests
@@ -528,15 +528,15 @@ No dependencies, no test runner to install — Node's own.
 
 ## Licence
 
-[MIT](LICENSE). The code is yours to use, change and ship. The licence covers this project only — not the streams it plays, which belong to the broadcasters below.
+[MIT](LICENSE). The code is yours to use, change, and ship. The licence covers this project only — not the streams it plays, which belong to the broadcasters below.
 
 One library ships with it and keeps its own licence: [hls.js](https://github.com/video-dev/hls.js) 1.7.3, the light build, under Apache-2.0, in `assets/hls.light.min.js` with the licence beside it as `assets/hls.js-LICENSE.txt`. It was taken from the npm registry's tarball and checked against the registry's published sha512, not from a CDN.
 
 ## Streams and attribution
 
-Deskside Radio is a player, not a broadcaster. It hosts, caches, rebroadcasts and re-encodes nothing: it points an `<audio>` element at a URL you give it, exactly as a browser tab would.
+Deskside Radio is a player, not a broadcaster. It hosts, caches, rebroadcasts, and re-encodes nothing: it points an `<audio>` element at a URL you give it, exactly as a browser tab would.
 
-It ships with three Toronto stations as a starting point — **NewsTalk 1010 (CFRB)**, **CBC Radio 1 Toronto (CBLA-FM)** and **KISS 92.5** — using the same public stream endpoints those stations' own web players use. CBC's is an HLS playlist, which current desktop browsers play straight off the audio element. Those streams, their content and their trademarks belong to their broadcasters, who are not affiliated with this project and have not endorsed it. Any station you add yourself is likewise the property of whoever runs it.
+It ships with three Toronto stations as a starting point — **NewsTalk 1010 (CFRB)**, **CBC Radio 1 Toronto (CBLA-FM)** and **KISS 92.5** — using the same public stream endpoints those stations' own web players use. CBC's is an HLS playlist, which current desktop browsers play straight off the audio element. Those streams, their content, and their trademarks belong to their broadcasters, who are not affiliated with this project and have not endorsed it. Any station you add yourself is likewise the property of whoever runs it.
 
 If you operate one of these streams and would rather it were not listed as a default, open an issue and it will be removed.
 
