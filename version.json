@@ -1,6 +1,6 @@
 {
-  "version": "1.9.0",
-  "released": "2026-10-31",
-  "notes": "## New features & enhancements\n\n- If you have supported Markticulous on Ko-fi, the radio can now confirm it. Type the email you used on Ko-fi and click Check. Only a scrambled version of the email (a hash) is sent to markticulous.com, and only when you click Check. You can skip the check, as before.\n- Once confirmed, Settings → Service shows \"Supporter • verified ♥\" under the thanks line.\n- If you skipped the check, you can run it later from Confirm with Ko-fi in Settings → Service.\n- The radio asks for support at most six times, at least 45 days apart. The option to stop asking for good appears from the third time.\n- The supporter adornment's tooltip now reads \"I supported Markticulous\", because one Ko-fi supports every Markticulous app.",
+  "version": "1.9.1",
+  "released": "2026-12-24",
+  "notes": "## New features & enhancements\n\n- The Schedule button now fills with a faint wash through the last minute before a change, in every theme. It replaces the thin line along the bottom edge.\n- The theme icons are redrawn in one shared plate shape, with the name at the bottom. The browser and update badges sit in the corner and no longer cover it.\n- The radio and its guide now spell words the way your region does, such as colour or color.\n- The support card and the thanks line use the wording shared by every Markticulous app.\n\n## Bug fixes\n\n- The countdown on the Schedule button no longer sticks out past the button's rounded corners in some themes.",
   "url": "https://github.com/Markticulous/deskside-radio/releases/latest"
 }
