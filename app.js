@@ -7776,7 +7776,7 @@
     if (!SUPPORT.shouldShowCard(support, new Date(), supportBusy())) return;
     var hours = Math.floor((support.listenedSec || 0) / 3600);
     $('supportCardText').textContent = 'You’ve spent ' + hours + ' hours with Deskside Radio. 🎶 ' +
-      'It’s free, with no ads and no tracking. If it keeps you company, a coffee keeps it going.';
+      'It’s free, with no ads and no tracking. If it keeps you company, a coffee or two keeps it going.';
     support = SUPPORT.recordShown(support, new Date());
     $('supportCardNever').hidden = !SUPPORT.offersNeverAsk(support);
     saveSupport();
