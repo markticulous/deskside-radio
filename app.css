@@ -148,34 +148,43 @@
    floor is its min-content unless it is told otherwise, and the chip's
    min-content includes the station name in full. */
 .sched-chip   { display: inline-flex; align-items: center; gap: 10px; position: relative; min-width: 0; }
-/* The last minute, drawn as a hairline running out along the bottom edge
-   of the chip. Two pixels and the chip's own ink at a third strength: it
-   belongs to the button rather than sitting on top of it, and at a glance
-   it is a detail of the chip and not a new thing to attend to.
+/* The last minute, drawn as a faint wash of the chip's own ink filling it
+   from left to right. It was a two-pixel line along the bottom edge, and
+   on a pill-shaped chip its two ends stuck out past the rounded corners.
 
-   scaleX on a flat colour, so it is the compositor's work rather than the
-   main thread's. This runs for a minute at a time on an app that is
-   expected to be left open all day. */
+   The box is the whole chip and takes its corners, and clips the wash
+   that slides across inside it, so the fill fits whatever shape a face
+   gives the chip. Behind the text: the chip isolates, so -1 is above its
+   background and below everything in it.
+
+   Only a transform moves, so it is the compositor's work rather
+   than the main thread's. This runs for a minute at a time on an app that
+   is expected to be left open all day. */
+.sched-chip { isolation: isolate; }
 .sched-bar {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-  border-radius: 2px;
-  background: currentColor; opacity: 0;
-  transform: scaleX(0); transform-origin: left center;
-  pointer-events: none;
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  border-radius: inherit; opacity: 0; pointer-events: none;
 }
-.sched-chip.is-counting .sched-bar {
-  opacity: .38;
+.sched-bar::before {
+  /* Wider than the chip by its soft front, so that at the end the front
+     has gone out of sight and the whole chip is evenly washed. */
+  content: ""; position: absolute; inset: 0 -48px 0 0;
+  background: linear-gradient(90deg, currentColor calc(100% - 48px), transparent);
+  transform: translateX(-100%);
+}
+.sched-chip.is-counting .sched-bar { opacity: .12; }
+.sched-chip.is-counting .sched-bar::before {
   animation: sched-count var(--count-ms, 60000ms) linear forwards;
 }
 @keyframes sched-count {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
 }
 /* The last five seconds, where the sound is already on its way out: the
-   line goes with it rather than stopping dead at full length. */
+   wash goes with it rather than stopping dead at full width. */
 .sched-chip.is-handing .sched-bar { transition: opacity 5s linear; opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .sched-chip.is-counting .sched-bar { animation: none; transform: scaleX(1); }
+  .sched-chip.is-counting .sched-bar::before { animation: none; transform: none; }
 }
 /* The width is written by renderNext, because a width that comes from the
    text cannot be transitioned -- the box simply becomes the size of
@@ -2015,6 +2024,8 @@ html.is-fitting, html.is-fitting body { overflow: hidden !important; }
 [data-theme="editorial"] .brand-name { font-family: "Syne", sans-serif; font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
 [data-theme="editorial"] .clock { font-weight: 500; }
 [data-theme="editorial"] .sched-chip { gap: 8px; color: var(--mute); }
+/* No box around this one, so the last-minute wash brings its own margin. */
+[data-theme="editorial"] .sched-bar { inset: -5px -8px; border-radius: 3px; }
 [data-theme="editorial"] { --sched-on: #2f7d4f; }
 [data-theme="editorial"] .sched-led { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
 [data-theme="editorial"] .sched-chip[aria-pressed="true"] { color: var(--ink); }

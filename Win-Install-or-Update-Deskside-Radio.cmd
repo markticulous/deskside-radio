@@ -634,7 +634,7 @@ if defined HAVEC echo   Chrome is the browser here, so it opens in Chrome.
 if defined HAVEE echo   Microsoft Edge is the browser here, so it opens in Edge.
 if defined HAVEF echo   Firefox is the browser here, so it opens in Firefox.
 if defined HAVEB echo   Brave is the browser here, so it opens in Brave.
-if %NB%==0 echo   No Chrome, Edge, Firefox or Brave was found, so it opens in your
+if %NB%==0 echo   No Chrome, Edge, Firefox, or Brave was found, so it opens in your
 if %NB%==0 echo   usual browser, which needs one click before the radio will play.
 if defined HAVEE set "DOE=1"
 if defined HAVEF set "DOF=1"

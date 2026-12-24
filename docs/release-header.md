@@ -4,7 +4,7 @@
 
 **Download `Win-Install-or-Update-Deskside-Radio.cmd` below and double-click it.**
 
-That's all — it fetches this release, unpacks it beside the browser profile the radio already uses, puts a shortcut on your Desktop and opens it. Windows asks once whether to run a downloaded file; after that there are no prompts, on this run or on any update.
+That's all — it fetches this release, unpacks it beside the browser profile the radio already uses, puts a shortcut on your Desktop, and opens it. Windows asks once whether to run a downloaded file; after that there are no prompts, on this run or on any update.
 
 **Already have it?** Run **Deskside Radio - Update** from the Start menu, or double-click that same file in your app folder.
 

@@ -211,7 +211,7 @@
       aria-label="Clock. Click to switch between 24-hour and 12-hour."
       data-tip-head="The time" data-tip="Click to read it as 12-hour or 24-hour. Whichever you pick is remembered.">--:--</time>
     <button class="sched-chip" id="schedToggle" aria-pressed="true" data-tip="Turn the schedule on or off">
-      <!-- A hairline along the bottom edge that runs out through the last
+      <!-- A faint wash that fills the chip from left to right through the last
            minute before a handover, so the change is something you watch
            arrive rather than something that happens to you. -->
       <span class="sched-bar" id="schedBar" aria-hidden="true"></span>
@@ -285,7 +285,7 @@
       <div class="meter-bar"><i class="meter-peak"></i></div>
       <div class="meter-scale"></div>
       <canvas class="scope"></canvas>
-      <span class="meter-blind">meter off &middot; stream failed the analysed path</span>
+      <span class="meter-blind">meter off &middot; stream failed the <span data-sp="analyzed">analysed</span> path</span>
     </div>
   </section>
 
@@ -598,7 +598,7 @@
         </div>
         <div class="pane-block">
           <h3>Backup</h3>
-          <p class="hint">A settings file holds the stations, the schedule, the theme and the sound settings. Nothing else leaves this machine. It is saved beside <code>index.html</code>, and every shortcut &mdash; Chrome, Edge, Firefox, Brave &mdash; reads it when it next opens: each browser keeps its own storage, and this file is the only thing all of them can see. So exporting is how settings move between them, and the most recent export is the one they all take.</p>
+          <p class="hint">A settings file holds the stations, the schedule, the theme, and the sound settings. Nothing else leaves this machine. It is saved beside <code>index.html</code>, and every shortcut &mdash; Chrome, Edge, Firefox, Brave &mdash; reads it when it next opens: each browser keeps its own storage, and this file is the only thing all of them can see. So exporting is how settings move between them, and the most recent export is the one they all take.</p>
           <div class="btn-row">
             <button type="button" class="ghost" id="exportBtn">Export settings</button>
             <label class="ghost file-btn">Import settings <input type="file" id="importFile" accept=".js,.json,application/json,text/javascript" hidden></label>
@@ -848,7 +848,7 @@
       </li>
       <li><strong>Or finish this one.</strong> Rename it to <code>Deskside&nbsp;Radio.url</code>, drag it to the Desktop, then <strong>right-click &rarr; Properties &rarr; tick <em>Unblock</em> &rarr; OK</strong>. Without that it warns you every time you open it.</li>
     </ol>
-    <p class="hint">Windows tags everything a browser downloads with where it came from, and a page opened from your own disk has no address it recognises &mdash; so it assumes the worst. Unblocking clears the tag. The helper never adds one.</p>
+    <p class="hint">Windows tags everything a browser downloads with where it came from, and a page opened from your own disk has no address it <span data-sp="recognizes">recognises</span> &mdash; so it assumes the worst. Unblocking clears the tag. The helper never adds one.</p>
     <figure class="help-icon">
       <img id="shortcutIcon" width="48" height="48" alt="">
       <figcaption>Either way the Desktop icon looks like this &mdash; the <span id="shortcutTheme"></span> theme you have on now.</figcaption>

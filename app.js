@@ -2,6 +2,35 @@
 (function () {
   'use strict';
 
+  /* Regional spelling (Markticulous brand rule 17). The few visible words that differ are written as {key} tokens,
+     the key being the US spelling, and swapped for the reader's spelling: ?region=CA, UK or US in the address wins,
+     otherwise the browser language chooses (en-CA: Canada, other en- except en-US: UK, anything else: US).
+     Static markup uses data-sp spans, swapped once at boot by the same table. Columns: US, UK, Canada. */
+  var SPELL = {
+    analyzed: ['analyzed', 'analysed', 'analyzed'],
+    color: ['color', 'colour', 'colour'],
+    recognizes: ['recognizes', 'recognises', 'recognizes'],
+    visualization: ['visualization', 'visualisation', 'visualization']
+  };
+  var spCol = (function () {
+    var m = /[?&]region=(CA|UK|US)/i.exec(location.search), region;
+    if (m) region = m[1].toUpperCase();
+    else {
+      var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      region = /-CA$/i.test(lang) ? 'CA' : (/^en-/i.test(lang) && !/-US$/i.test(lang)) ? 'UK' : 'US';
+    }
+    return region === 'UK' ? 1 : region === 'CA' ? 2 : 0;
+  })();
+  function spWord(key) {
+    var row = SPELL[key.toLowerCase()];
+    if (!row) return key;
+    var w = row[spCol];
+    return /^[A-Z]/.test(key) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  }
+  function sp(text) {
+    return text.replace(/\{(\w+)\}/g, function (all, key) { return SPELL[key.toLowerCase()] ? spWord(key) : all; });
+  }
+
   var KEY = 'radio.v1';
   // One list, kept beside the season rules that decide which are on offer.
   var THEMES = Scheduler.THEMES;
@@ -801,12 +830,12 @@
     if (el.blind) {
       el.blind.textContent = noGraph
         ? 'meter off \u00b7 click anywhere to switch it on'
-        : 'meter off \u00b7 stream failed the analysed path';
+        : sp('meter off \u00b7 stream failed the {analyzed} path');
     }
     var toneOff = audio === plainEl;
     el.bass.disabled = el.treble.disabled = toneOff;
-    tipOn(el.bass, toneOff ? 'This stream would not load on the analysed path, so tone control is unavailable.' : '');
-    tipOn(el.treble, toneOff ? 'This stream would not load on the analysed path, so tone control is unavailable.' : '');
+    tipOn(el.bass, toneOff ? sp('This stream would not load on the {analyzed} path, so tone control is unavailable.') : '');
+    tipOn(el.treble, toneOff ? sp('This stream would not load on the {analyzed} path, so tone control is unavailable.') : '');
     el.play.setAttribute('aria-pressed', state.intendedPlaying ? 'true' : 'false');
     paintStrip();
   }
@@ -3896,7 +3925,7 @@
         '<div class="dr-now"><span class="dr-songbox"><span class="dr-song"></span></span><span class="dr-note"></span></div>' +
       '</div>' +
       '<button type="button" class="dr-viz" data-viz="bars"' +
-        ' aria-label="Change the visualisation" data-tip="Change the visualisation">' +
+        sp(' aria-label="Change the {visualization}" data-tip="Change the {visualization}">') +
         '<span class="dr-meter" aria-hidden="true"></span>' +
         /* The needle is drawn rather than built from borders: an arc, a scale,
            a hot stretch at the top of the travel and a pivot, all of it static,
@@ -6559,8 +6588,8 @@
             ' data-tip-head="Station name" data-tip="What the radio shows in large letters. Any name you like."></div>' +
             '<div class="fw fw-band"><input class="in in-band" data-k="band" placeholder="1010 AM" aria-label="Frequency"' +
             ' data-tip-head="Frequency" data-tip="The frequency printed on the tuning scale, e.g. 92.5 FM. Leave it empty for a stream with no dial position."></div>' +
-            '<input class="in in-color" data-k="color" type="color" aria-label="Colour"' +
-            ' data-tip-head="Colour" data-tip="The colour this station is drawn in. The editorial and departures themes use it; the others ignore it.">' +
+            '<input class="in in-color" data-k="color" type="color" aria-label="' + sp('{Color}') + '"' +
+            ' data-tip-head="' + sp('{Color}') + '" data-tip="' + sp('The {color} this station is drawn in. The editorial and departures themes use it; the others ignore it.') + '">' +
             '<div class="fw fw-url"><input class="in in-url" data-k="url" placeholder="https://stream.example.com/live.mp3" aria-label="Stream URL"' +
             (found ? ' readonly' : '') +
             ' data-tip-head="Stream URL" data-tip="' + (found
@@ -8601,7 +8630,7 @@
            the other, and the difference is worth naming. */
         if (fixes.length) {
           showPane('schedule', true);
-          showFix(fixes.length === 1 ? fixes[0] : fixes.length + ' slots in the imported file were shortened, removed or given a station.', null);
+          showFix(fixes.length === 1 ? fixes[0] : fixes.length + ' slots in the imported file were shortened, removed, or given a station.', null);
         }
       } catch (e) { $('saveMsg').textContent = 'That file is not a Deskside Radio export.'; $('saveMsg').className = 'save-msg bad'; }
     };
@@ -8800,5 +8829,8 @@
      see the answer it is given. */
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) { /* storage unavailable */ }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sp]'), function (node) {
+    node.textContent = spWord(/^[A-Z]/.test(node.textContent) ? node.getAttribute('data-sp').replace(/^./, function (c) { return c.toUpperCase(); }) : node.getAttribute('data-sp'));
+  });
   seedSettings(boot);
 })();
